@@ -1,0 +1,22 @@
+{
+  "plans": 50,
+  "nodes": 541,
+  "unique_subqueries": 155,
+  "provenance": {
+    "pg_aggregate": 78,
+    "deepdb_relation": 307,
+    "copy_hash_input": 113,
+    "pg_parameterized_index": 11,
+    "pg_unmodeled_join_graph": 4,
+    "pg_gather_partial_aggregate": 28
+  },
+  "model_sha256": "b97d8732f2219e4d4593516f39762af2d898f613493c9badef57f52b18b86d86",
+  "parsed_plans_sha256": "72979e6a137ae749ef5d53ac9cf55082f15b178cebb104fc21286cfbb4bca645",
+  "sql_sha256": "e61da91710ce62d3669be70a8ded2499c6de1d759fcfac9a954b939465e76fdb",
+  "operator_cards_sha256": "ae1dfb4f1d5be3c078afe35a9be72e7f0ed64a98b9df89c3f019cf63f44837a1",
+  "identity_tuple_sha256": "947fa586443f9808fd27299a3b3b017c49e40614b8d56d0e8847db3c0e2af39e",
+  "full_query_predictions_verified": 50,
+  "serial_top_join_predictions_verified": 21,
+  "parallel_row_scaling": "Planner default leader participation, planned workers only",
+  "full_node_coverage_and_children_products_verified": true
+}

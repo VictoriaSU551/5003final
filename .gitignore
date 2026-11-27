@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.pt
+*.pkl
+*.zip
+.venv*/
+data/
+private/
+scratch/
+~$*

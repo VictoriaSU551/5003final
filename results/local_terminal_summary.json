@@ -1,0 +1,49 @@
+{
+  "total_plans": 70,
+  "eligible": 70,
+  "input_sha256": {
+    "local_plans": "d88ab76b2b7e85ebd18fb014f7a8f6db2bcfa41f4f7eaf5eec14aec93b52b192",
+    "data/runs/deepdb_augmented/imdb/job-light_c8220.json": "40811cbe07426276a9db07d3197f65183ad7e96b1e1aca29e06fdb6d11087d1c",
+    "ordered_plan_query_sql_map": "618bbe4fb6bc83f02a811f7082493e8fc84ec26e3f5d53bfd107b3c0ca61aca6",
+    "imdb_postgres_s0/binding.json": "d5ceedf49ff78bed71ed434d6d83fe3fa1d8ea072709e40cd68c6872f1ccad66",
+    "imdb_postgres_s0/model.pt": "8dcb4006f851d459cbb459b7af599abd7b59ca2220b10712d7a371ec85b211c5",
+    "imdb_postgres_s0/model_label_norm.pkl": "c6dcdc0b36b78496b7aded719f41d7b5b80ca8614a82dcdb8c2e2e6e3ff8f46b",
+    "imdb_postgres_s0/test_model_job-light_c8220.csv": "745a807e4f7fcad982957ff9f77b9be6c849eff08c36a50163eca9bcc2b4b407",
+    "statistics/imdb": "83101b693db7a39e000e1090c428ac81d317f45e28f66cfbc8187f6eb1841909",
+    "setup/tuned_hyperparameters/tune_est_best_config.json": "3ef90d136879feff913407e573b4996ddd33032e0cd4189c97a3b4dd2b89aa90",
+    "imdb_postgres_s1/binding.json": "512699e3ca385223e55e7556e3a2f2079d7d68cc406d0c7297b7bf37732eb12a",
+    "imdb_postgres_s1/model.pt": "7894eccac70d429ad09f7c5b9831820d0e31033570a207deb28dfc6d16940116",
+    "imdb_postgres_s1/model_label_norm.pkl": "c6dcdc0b36b78496b7aded719f41d7b5b80ca8614a82dcdb8c2e2e6e3ff8f46b",
+    "imdb_postgres_s1/test_model_job-light_c8220.csv": "39fa84c151edd55e105a6d6ecebf6adade55d721b240ca1cdd0bdf1d8b1129f1",
+    "imdb_deepdb_s0/binding.json": "8b00a4242349912a00a904b5ec81868399ad6b932fbab6e5904bc1f3212001a3",
+    "imdb_deepdb_s0/model.pt": "0d076cbeb4813b708e5eebc2fb3793a5ce581a178113d61a64568a657d8fa131",
+    "imdb_deepdb_s0/model_label_norm.pkl": "c6dcdc0b36b78496b7aded719f41d7b5b80ca8614a82dcdb8c2e2e6e3ff8f46b",
+    "imdb_deepdb_s0/test_model_job-light_c8220.csv": "94e7e1387ca415eddd79d413770092d76ba6f8d247dca3aee96a920894ac06cb",
+    "setup/tuned_hyperparameters/tune_deepdb_best_config.json": "4a1141a018194a7ed8f93af84edf146f9a8d3493576b78465fcee05794cb6cde",
+    "imdb_deepdb_s1/binding.json": "2d6ab953ab65136608eaf8fc282af97c268dda1a3f36fa81dc899b0d378649de",
+    "imdb_deepdb_s1/model.pt": "bb443278971e76117597bb02009361bbd948ef0b81bf32178d163c50d83f7481",
+    "imdb_deepdb_s1/model_label_norm.pkl": "c6dcdc0b36b78496b7aded719f41d7b5b80ca8614a82dcdb8c2e2e6e3ff8f46b",
+    "imdb_deepdb_s1/test_model_job-light_c8220.csv": "659dfc8ad9ceae8820765cfddea61109f0a00ce098b19615be08265d8da81c99",
+    "imdb_deepdb_s2/binding.json": "0cd2416a738925e76f63b616f4d4a57e6c8128dc4173c8bb27dbccd0e8d80aab",
+    "imdb_deepdb_s2/model.pt": "407bb6019c3bdbfb66c7c50bf5a01b999c357e4d27dd84b95bd399baa86ee6d8",
+    "imdb_deepdb_s2/model_label_norm.pkl": "c6dcdc0b36b78496b7aded719f41d7b5b80ca8614a82dcdb8c2e2e6e3ff8f46b",
+    "imdb_deepdb_s2/test_model_job-light_c8220.csv": "61870660c91dd600542dc95c8fff688df4cbf2114a31626d1f867dbbdf590cb0"
+  },
+  "model_training_cards": "deepdb",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "local_cardinality_sha256": "ba0fb9113c3e7bba79b1225c95243b215b806a4ac0bc25d35b780fe78ba4f69b",
+  "predictions_sha256": "908b7debc23972a833ceb89513d9eaaf719ba1fd8e06becf2380bb24cc6dcd23",
+  "timings_sha256": "359bf31d6befdd991f4e090b9ddb1dd91654eb3b56f43bb926f85b58a5473998",
+  "num_timed_queries": 30,
+  "timed_out_queries": 40,
+  "errored_queries": 0,
+  "mean_seed_median_q": {
+    "deepdb/postgres": 2.438334282464928,
+    "deepdb/terminal_local": 1.7592494854174312,
+    "deepdb/terminal_log_midpoint": 2.3753964878106104
+  }
+}

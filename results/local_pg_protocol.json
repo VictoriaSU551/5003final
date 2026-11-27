@@ -1,0 +1,41 @@
+{
+  "settings": {
+    "database": "deepdb_job",
+    "server_version_num": "110005",
+    "statement_timeout_ms": 12000,
+    "order_seed": 5003,
+    "work_mem": "64MB",
+    "max_parallel_workers_per_gather": 0,
+    "shared_buffers": "256MB",
+    "temp_file_limit": "512MB",
+    "repetitions": 1,
+    "cache": "existing mixed cache; no forced eviction",
+    "collect": "EXPLAIN ANALYZE (TEXT)"
+  },
+  "queries": 70,
+  "outcomes": {
+    "measured": 30,
+    "timeout": 40
+  },
+  "by_official_plan_membership": {
+    "official_plan_present": {
+      "measured": 22,
+      "timeout": 28
+    },
+    "official_plan_absent": {
+      "measured": 8,
+      "timeout": 12
+    }
+  },
+  "final_join_pg_estimates_matching_archived_pg": 70,
+  "completed_join_counts_matched": 30,
+  "label": "PostgreSQL Execution Time (ms)",
+  "censored": "The timeout applies to the whole statement, including planning and instrumentation.",
+  "input_mode": "Pre-execution EXPLAIN VERBOSE only; true runtime kept in separate CSV",
+  "plan_sha256": "d88ab76b2b7e85ebd18fb014f7a8f6db2bcfa41f4f7eaf5eec14aec93b52b192",
+  "observations_sha256": "359bf31d6befdd991f4e090b9ddb1dd91654eb3b56f43bb926f85b58a5473998",
+  "local_plan_shapes": {
+    "Nested Loop": 28,
+    "Hash Join": 42
+  }
+}
