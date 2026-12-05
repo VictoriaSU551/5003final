@@ -1,0 +1,2 @@
+# Preserve verified result bytes across Windows and Unix checkouts.
+results/**/*.csv -text

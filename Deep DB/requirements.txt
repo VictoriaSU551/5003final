@@ -1,0 +1,22 @@
+# Minimal runtime for the official DeepDB Python 3.8 implementation.
+# Install SPFlow separately with --no-deps (see README).
+numpy==1.19.5
+scipy==1.4.1
+pandas==1.0.3
+scikit-learn==0.22.2.post1
+joblib==0.14.1
+networkx==2.3
+tables==3.7.0
+numexpr==2.8.4
+sqlparse==0.3.1
+psycopg2-binary==2.9.9
+sympy==1.5.1
+statsmodels==0.11.1
+matplotlib==3.2.1
+tqdm==4.45.0
+lark-parser==0.7.1
+ete3==3.1.1
+arff==0.9
+pydot==1.4.1
+cloudpickle==1.2.1
+pytest==7.4.4

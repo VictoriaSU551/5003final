@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+*.pt
+*.pkl
+*.hdf
+*.h5
+*.zip
+ZeroShot/data/
+ZeroShot/output/
+Deep DB/data/imdb/
+Deep DB/data/*.tgz
+Deep DB/output/models/
+Deep DB/output/logs/
+5003final/private/

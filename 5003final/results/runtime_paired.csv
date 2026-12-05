@@ -1,0 +1,4 @@
+mode,baseline,common_seeds,queries,improved,tied,worse,geom_mean_q_ratio
+deepdb,postgres,"0,1",50,29,0,21,0.9401264696190788
+exact,postgres,"0,1",50,36,0,14,0.8674492563542056
+exact,deepdb,"0,1,2",50,31,0,19,0.9184320679747924

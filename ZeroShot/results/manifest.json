@@ -1,0 +1,40 @@
+{
+  "status": "CORE_REPRODUCTION_VERIFIED",
+  "description": "Figure 4 standard-workload leave-one-database-out and Figure 7 verified GNN/OLS data-update results",
+  "full_paper_reproduction": false,
+  "paper_doi": "10.14778/3551793.3551799",
+  "implementation_track": "corrected_zero_indegree_message_passing",
+  "main_manifest_binding_sha256": "098916dbf7a35a45f547b1885d36810df19d16d9c9c00f2c9e2174d11428352f",
+  "core_queue_report_sha256": "6d9de8bde712ff1a68d5eb3b3a58d32059a18b5cbd8dbf76a1f9d6f58a440039",
+  "core_models_verified": 120,
+  "figure4_standard_databases": 20,
+  "figure4_per_seed_metric_groups": 240,
+  "figure7_prediction_rows_verified": 181272,
+  "figure7_common_queries_per_scale": 2816,
+  "deferred_figure10": {
+    "postgres_models_verified": 2,
+    "paused_model": "imdb_postgres_s2",
+    "saved_epochs": 139,
+    "checkpoint_sha256": "fa7b3b5712697fcd278a9c2cf1d40ce7aaf8baf001fb10891efca2f8ae309ce8"
+  },
+  "sources": {
+    "figure4": {
+      "local_snapshot": "figure4_verified_v3",
+      "local_receipt_sha256": "20a80b9fedcf8d070020b68e35ed21a1be0c4f4579809aee9612345d1cc20223",
+      "published_file_sha256": {
+        "aggregate_metrics.csv": "ca65c09224f093a62845b1f882836780e560929ae3e5dbbfa6ad7b14c7042f9d",
+        "baseline_gnn_comparison.csv": "d1a6887062e63d4c24374e37868dc49f75a3a0949ed3b989b34293b67f35372c",
+        "figure4_current.png": "f46dc6bdd44ed47a0cec121946eba67c4134def4b60bc7bcd0d60ec6b2732474",
+        "per_seed_metrics.csv": "484c30fc36ba1925dbc450e2a85120045cfe71a2e984f353032c34c477569061"
+      }
+    },
+    "figure7": {
+      "local_snapshot": "figure7_results_gnn_v1",
+      "local_receipt_sha256": "b196f93bb6ef97bf3e5d4204594858facfc275bdbc714575070f985417778353",
+      "published_file_sha256": {
+        "per_seed.csv": "b343f84407e52cb79d54a85fa497f2103e6961ffd8e48ef189ba31fcffcb91e3",
+        "summary.csv": "b15cc8f76dfd74b4a800b996afb11d7151c358dcd91b81e8615f3ae4505da214"
+      }
+    }
+  }
+}

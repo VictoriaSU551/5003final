@@ -1,0 +1,542 @@
+plan_index,query_id,node_path,op_name,tables,provenance,parallel_divisor,pg_est_card,dd_est_card,dd_est_children_card
+0,0,root,Aggregate,"movie_companies,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,2522.2979348640106
+0,0,root/0,Hash Join,"movie_companies,movie_info_idx,title",deepdb_relation,1.0,145.0,2522.2979348640106,331425171.69607013
+0,0,root/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,1331352.0,1334850.3705949078,1
+0,0,root/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,276.0,248.28638400000042,248.28638400000042
+0,0,root/0/1/0,Gather,"movie_info_idx,title",deepdb_relation,1.0,276.0,248.28638400000042,103.45266000000018
+0,0,root/0/1/0/0,Nested Loop,"movie_info_idx,title",deepdb_relation,2.4,115.0,103.45266000000018,103.45266000000018
+0,0,root/0/1/0/0/0,Parallel Seq Scan,movie_info_idx,deepdb_relation,2.4,115.0,103.45266000000018,1
+0,0,root/0/1/0/0/1,Index Only Scan,title,pg_parameterized_index,1.0,1.0,1.0,1
+1,3,root,Aggregate,"movie_companies,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,26.64980675210301
+1,3,root/0,Gather,"movie_companies,movie_info_idx,title",deepdb_relation,1.0,1.0,26.64980675210301,11.104086146709589
+1,3,root/0/0,Nested Loop,"movie_companies,movie_info_idx,title",deepdb_relation,2.4,1.0,11.104086146709589,1.0
+1,3,root/0/0/0,Hash Join,"movie_companies,movie_info_idx",pg_unmodeled_join_graph,2.4,1.0,1.0,5507588.619335424
+1,3,root/0/0/0/0,Parallel Seq Scan,movie_companies,deepdb_relation,2.4,554730.0,556187.6544145449,1
+1,3,root/0/0/0/1,Hash,movie_info_idx,copy_hash_input,1.0,1.0,9.902392790672117,9.902392790672117
+1,3,root/0/0/0/1/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,1.0,9.902392790672117,1
+1,3,root/0/0/1,Index Scan,title,pg_parameterized_index,1.0,1.0,1.0,1
+2,4,root,Aggregate,"movie_companies,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,318290.9935503617
+2,4,root/0,Hash Join,"movie_companies,movie_keyword,title",deepdb_relation,1.0,42951.0,318290.9935503617,108705097659.07704
+2,4,root/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+2,4,root/0/1,Hash,"movie_keyword,title",copy_hash_input,1.0,41620.0,41655.463079999994,41655.463079999994
+2,4,root/0/1/0,Gather,"movie_keyword,title",deepdb_relation,1.0,41620.0,41655.463079999994,17356.442949999997
+2,4,root/0/1/0/0,Nested Loop,"movie_keyword,title",deepdb_relation,2.4,17342.0,17356.442949999997,17356.442949999997
+2,4,root/0/1/0/0/0,Parallel Seq Scan,movie_keyword,deepdb_relation,2.4,17342.0,17356.442949999997,1
+2,4,root/0/1/0/0/1,Index Only Scan,title,pg_parameterized_index,1.0,1.0,1.0,1
+3,5,root,Finalize Aggregate,"movie_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+3,5,root/0,Gather,"movie_info,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+3,5,root/0/0,Partial Aggregate,"movie_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,26622811.658936217
+3,5,root/0/0/0,Hash Join,"movie_info,movie_keyword,title",deepdb_relation,2.4,4425967.0,26622811.658936217,7762475709227.133
+3,5,root/0/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,6173312.0,6181666.06340625,1
+3,5,root/0/0/0/1,Hash,"movie_keyword,title",copy_hash_input,1.0,1812654.0,1255725.500149359,1255725.500149359
+3,5,root/0/0/0/1/0,Hash Join,"movie_keyword,title",deepdb_relation,1.0,1812654.0,1255725.500149359,4401218287884.426
+3,5,root/0/0/0/1/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+3,5,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,1013034.0,972804.7185649204,972804.7185649204
+3,5,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1013034.0,972804.7185649204,1
+4,6,root,Finalize Aggregate,"movie_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+4,6,root/0,Gather,"movie_info,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+4,6,root/0/0,Partial Aggregate,"movie_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,6547432.776361014
+4,6,root/0/0/0,Hash Join,"movie_info,movie_keyword,title",deepdb_relation,2.4,1722006.0,6547432.776361014,1858224266806.4065
+4,6,root/0/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,6173312.0,6181666.06340625,1
+4,6,root/0/0/0/1,Hash,"movie_keyword,title",copy_hash_input,1.0,705247.0,300602.4990263675,300602.4990263675
+4,6,root/0/0/0/1/0,Hash Join,"movie_keyword,title",deepdb_relation,1.0,705247.0,300602.4990263675,1633784487375.799
+4,6,root/0/0/0/1/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+4,6,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,394140.0,361116.6623597113,361116.6623597113
+4,6,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,394140.0,361116.6623597113,1
+5,8,root,Finalize Aggregate,"movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+5,8,root/0,Gather,"movie_info_idx,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+5,8,root/0/0,Partial Aggregate,"movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,340269.0477023894
+5,8,root/0/0/0,Hash Join,"movie_info_idx,movie_keyword,title",deepdb_relation,2.4,136224.0,340269.0477023894,303042560353.8655
+5,8,root/0/0/0/0,Parallel Seq Scan,movie_keyword,deepdb_relation,2.4,1884971.0,1885106.96781,1
+5,8,root/0/0/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,182715.0,160756.1616017586,160756.1616017586
+5,8,root/0/0/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,182715.0,160756.1616017586,426614406643.5432
+5,8,root/0/0/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+5,8,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,1013034.0,972804.7185649204,972804.7185649204
+5,8,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1013034.0,972804.7185649204,1
+6,9,root,Finalize Aggregate,"movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+6,9,root/0,Gather,"movie_info_idx,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+6,9,root/0/0,Partial Aggregate,"movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,107620.57383116415
+6,9,root/0/0/0,Hash Join,"movie_info_idx,movie_keyword,title",deepdb_relation,2.4,53001.0,107620.57383116415,109698534531.53204
+6,9,root/0/0/0/0,Parallel Seq Scan,movie_keyword,deepdb_relation,2.4,1884971.0,1885106.96781,1
+6,9,root/0/0/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,71089.0,58192.2068109339,58192.2068109339
+6,9,root/0/0/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,71089.0,58192.2068109339,158364333253.8008
+6,9,root/0/0/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+6,9,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,394140.0,361116.6623597113,361116.6623597113
+6,9,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,394140.0,361116.6623597113,1
+7,10,root,Finalize Aggregate,"movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+7,10,root/0,Gather,"movie_info_idx,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+7,10,root/0/0,Partial Aggregate,"movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,752243.5654558209
+7,10,root/0/0/0,Hash Join,"movie_info_idx,movie_keyword,title",deepdb_relation,2.4,235328.0,752243.5654558209,560250693645.6982
+7,10,root/0/0/0/0,Parallel Seq Scan,movie_keyword,deepdb_relation,2.4,1884971.0,1885106.96781,1
+7,10,root/0/0/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,315641.0,297198.35702297714,297198.35702297714
+7,10,root/0/0/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,315641.0,297198.35702297714,768333589172.3029
+7,10,root/0/0/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+7,10,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,1750024.0,1752023.6760388121,1752023.6760388121
+7,10,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1750024.0,1752023.6760388121,1
+8,11,root,Finalize Aggregate,"movie_companies,movie_info,title",pg_aggregate,1.0,1.0,1.0,2.0
+8,11,root/0,Gather,"movie_companies,movie_info,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+8,11,root/0/0,Partial Aggregate,"movie_companies,movie_info,title",pg_aggregate,1.0,1.0,1.0,3942779.1197160003
+8,11,root/0/0/0,Hash Join,"movie_companies,movie_info,title",deepdb_relation,2.4,1302522.0,3942779.1197160003,2828452695831.2236
+8,11,root/0/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,6173312.0,6181666.06340625,1
+8,11,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,533448.0,457555.0776796048,457555.0776796048
+8,11,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,533448.0,457555.0776796048,1298548739092.859
+8,11,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,1331352.0,1334850.3705949078,1
+8,11,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,1013034.0,972804.7185649204,972804.7185649204
+8,11,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1013034.0,972804.7185649204,1
+9,12,root,Finalize Aggregate,"movie_companies,movie_info,title",pg_aggregate,1.0,1.0,1.0,2.0
+9,12,root/0,Gather,"movie_companies,movie_info,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+9,12,root/0/0,Partial Aggregate,"movie_companies,movie_info,title",pg_aggregate,1.0,1.0,1.0,1302397.1527770814
+9,12,root/0/0/0,Hash Join,"movie_companies,movie_info,title",deepdb_relation,2.4,506771.0,1302397.1527770814,1054668061419.9572
+9,12,root/0/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,6173312.0,6181666.06340625,1
+9,12,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,207548.0,170612.2670817338,170612.2670817338
+9,12,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,207548.0,170612.2670817338,482036710578.8568
+9,12,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,1331352.0,1334850.3705949078,1
+9,12,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,394140.0,361116.6623597113,361116.6623597113
+9,12,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,394140.0,361116.6623597113,1
+10,13,root,Finalize Aggregate,"movie_companies,movie_info,title",pg_aggregate,1.0,1.0,1.0,2.0
+10,13,root/0,Gather,"movie_companies,movie_info,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+10,13,root/0/0,Partial Aggregate,"movie_companies,movie_info,title",pg_aggregate,1.0,1.0,1.0,7637547.89521689
+10,13,root/0/0/0,Hash Join,"movie_companies,movie_info,title",deepdb_relation,2.4,2250117.0,7637547.89521689,4972614739042.445
+10,13,root/0/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,6173312.0,6181666.06340625,1
+10,13,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,921535.0,804413.355240741,804413.355240741
+10,13,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,921535.0,804413.355240741,2338689453251.461
+10,13,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,1331352.0,1334850.3705949078,1
+10,13,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,1750024.0,1752023.6760388121,1752023.6760388121
+10,13,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1750024.0,1752023.6760388121,1
+11,14,root,Aggregate,"cast_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,19.377982964725195
+11,14,root/0,Hash Join,"cast_info,movie_keyword,title",deepdb_relation,1.0,559.0,19.377982964725195,36242378.36814
+11,14,root/0/0,Seq Scan,cast_info,deepdb_relation,1.0,36219168.0,36242378.36814,1
+11,14,root/0/1,Hash,"movie_keyword,title",copy_hash_input,1.0,39.0,1.0,1.0
+11,14,root/0/1/0,Gather,"movie_keyword,title",deepdb_relation,1.0,39.0,1.0,0.4166666666666667
+11,14,root/0/1/0/0,Nested Loop,"movie_keyword,title",deepdb_relation,2.4,16.0,0.4166666666666667,2.7397700000439764
+11,14,root/0/1/0/0/0,Parallel Seq Scan,movie_keyword,deepdb_relation,2.4,103.0,2.7397700000439764,1
+11,14,root/0/1/0/0/1,Index Scan,title,pg_parameterized_index,1.0,1.0,1.0,1
+12,15,root,Finalize Aggregate,"cast_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+12,15,root/0,Gather,"cast_info,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+12,15,root/0/0,Partial Aggregate,"cast_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,1123.4455206524442
+12,15,root/0/0/0,Hash Join,"cast_info,movie_keyword,title",deepdb_relation,2.4,5641.0,1123.4455206524442,3893823545.7665467
+12,15,root/0/0/0/0,Hash Join,"cast_info,title",deepdb_relation,2.4,3152.0,860.6548620885752,5572211295.029191
+12,15,root/0/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+12,15,root/0/0/0/0/1,Hash,title,copy_hash_input,1.0,528.0,368.9963989732607,368.9963989732607
+12,15,root/0/0/0/0/1/0,Seq Scan,title,deepdb_relation,1.0,528.0,368.9963989732607,1
+12,15,root/0/0/0/1,Hash,movie_keyword,copy_hash_input,1.0,4523930.0,4524256.722744,4524256.722744
+12,15,root/0/0/0/1/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+13,16,root,Aggregate,"cast_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,36.665578
+13,16,root/0,Hash Join,"cast_info,movie_keyword,title",deepdb_relation,1.0,14.0,36.665578,13582.059100083441
+13,16,root/0/0,Gather,"cast_info,title",deepdb_relation,1.0,7564.0,2065.5716690125805,860.6548620885752
+13,16,root/0/0/0,Hash Join,"cast_info,title",deepdb_relation,2.4,3152.0,860.6548620885752,5572211295.029191
+13,16,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+13,16,root/0/0/0/1,Hash,title,copy_hash_input,1.0,528.0,368.9963989732607,368.9963989732607
+13,16,root/0/0/0/1/0,Seq Scan,title,deepdb_relation,1.0,528.0,368.9963989732607,1
+13,16,root/0/1,Hash,movie_keyword,copy_hash_input,1.0,247.0,6.575448000105543,6.575448000105543
+13,16,root/0/1/0,Gather,movie_keyword,deepdb_relation,1.0,247.0,6.575448000105543,2.7397700000439764
+13,16,root/0/1/0/0,Parallel Seq Scan,movie_keyword,deepdb_relation,2.4,103.0,2.7397700000439764,1
+14,17,root,Aggregate,"cast_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,149.03888312260807
+14,17,root/0,Hash Join,"cast_info,movie_keyword,title",deepdb_relation,1.0,1948.0,149.03888312260807,102264930.22304967
+14,17,root/0/0,Seq Scan,cast_info,deepdb_relation,1.0,36219168.0,36242378.36814,1
+14,17,root/0/1,Hash,"movie_keyword,title",copy_hash_input,1.0,136.0,2.8216947901230696,2.8216947901230696
+14,17,root/0/1/0,Gather,"movie_keyword,title",deepdb_relation,1.0,136.0,2.8216947901230696,1.175706162551279
+14,17,root/0/1/0/0,Nested Loop,"movie_keyword,title",deepdb_relation,2.4,57.0,1.175706162551279,2.7397700000439764
+14,17,root/0/1/0/0/0,Parallel Seq Scan,movie_keyword,deepdb_relation,2.4,103.0,2.7397700000439764,1
+14,17,root/0/1/0/0/1,Index Scan,title,pg_parameterized_index,1.0,1.0,1.0,1
+15,19,root,Finalize Aggregate,"cast_info,title",pg_aggregate,1.0,1.0,1.0,2.0
+15,19,root/0,Gather,"cast_info,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+15,19,root/0/0,Partial Aggregate,"cast_info,title",pg_aggregate,1.0,1.0,1.0,1885347.7045139838
+15,19,root/0/0/0,Hash Join,"cast_info,title",deepdb_relation,2.4,1727628.0,1885347.7045139838,4683262639496.229
+15,19,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+15,19,root/0/0/0/1,Hash,title,copy_hash_input,1.0,289433.0,310129.49041643675,310129.49041643675
+15,19,root/0/0/0/1/0,Seq Scan,title,deepdb_relation,1.0,289433.0,310129.49041643675,1
+16,20,root,Finalize Aggregate,"cast_info,title",pg_aggregate,1.0,1.0,1.0,2.0
+16,20,root/0,Gather,"cast_info,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+16,20,root/0/0,Partial Aggregate,"cast_info,title",pg_aggregate,1.0,1.0,1.0,295007.6426938446
+16,20,root/0/0/0,Hash Join,"cast_info,title",deepdb_relation,2.4,297639.0,295007.6426938446,725031745257.9185
+16,20,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+16,20,root/0/0/0/1,Hash,title,copy_hash_input,1.0,49864.0,48012.196411168006,48012.196411168006
+16,20,root/0/0/0/1/0,Seq Scan,title,deepdb_relation,1.0,49864.0,48012.196411168006,1
+17,21,root,Finalize Aggregate,"cast_info,title",pg_aggregate,1.0,1.0,1.0,2.0
+17,21,root/0,Gather,"cast_info,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+17,21,root/0/0,Partial Aggregate,"cast_info,title",pg_aggregate,1.0,1.0,1.0,8917746.089269713
+17,21,root/0/0/0,Hash Join,"cast_info,title",deepdb_relation,2.4,8363763.0,8917746.089269713,21942870581347.918
+17,21,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+17,21,root/0/0/0/1,Hash,title,copy_hash_input,1.0,1401198.0,1453074.8743997985,1453074.8743997985
+17,21,root/0/0/0/1/0,Seq Scan,title,deepdb_relation,1.0,1401198.0,1453074.8743997985,1
+18,22,root,Finalize Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,2.0
+18,22,root/0,Gather,"cast_info,movie_companies,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+18,22,root/0/0,Partial Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,6392961.1838111
+18,22,root/0/0/0,Hash Join,"cast_info,movie_companies,title",deepdb_relation,2.4,3171368.0,6392961.1838111,8049237082654.1045
+18,22,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,3073096.0,3084443.189317785,1
+18,22,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,2609129.0,2609624.0353950006,2609624.0353950006
+18,22,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,2609129.0,2609624.0353950006,6600150119115.947
+18,22,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+18,22,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,2528279.0,2529157.4685075004,2529157.4685075004
+18,22,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,2528279.0,2529157.4685075004,1
+19,23,root,Finalize Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,2.0
+19,23,root/0,Gather,"cast_info,movie_companies,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+19,23,root/0/0,Partial Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,2156597.7825613874
+19,23,root/0/0/0,Hash Join,"cast_info,movie_companies,title",deepdb_relation,2.4,1213208.0,2156597.7825613874,2954573346533.4253
+19,23,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,1175614.0,1132183.5277648384,1
+19,23,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,2609129.0,2609624.0353950006,2609624.0353950006
+19,23,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,2609129.0,2609624.0353950006,6600150119115.947
+19,23,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+19,23,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,2528279.0,2529157.4685075004,2529157.4685075004
+19,23,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,2528279.0,2529157.4685075004,1
+20,24,root,Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,578022.0911180447
+20,24,root/0,Hash Join,"cast_info,movie_companies,title",deepdb_relation,1.0,300265.0,578022.0911180447,714055858702.0326
+20,24,root/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+20,24,root/0/1,Hash,"cast_info,title",copy_hash_input,1.0,290961.0,273624.0351165952,273624.0351165952
+20,24,root/0/1/0,Gather,"cast_info,title",deepdb_relation,1.0,290961.0,273624.0351165952,114010.01463191467
+20,24,root/0/1/0/0,Nested Loop,"cast_info,title",deepdb_relation,2.4,121234.0,114010.01463191467,114010.01463191467
+20,24,root/0/1/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,121234.0,114010.01463191467,1
+20,24,root/0/1/0/0/1,Index Only Scan,title,pg_parameterized_index,1.0,1.0,1.0,1
+21,25,root,Finalize Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,2.0
+21,25,root/0,Gather,"cast_info,movie_companies,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+21,25,root/0/0,Partial Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,2458287.8342191544
+21,25,root/0/0/0,Hash Join,"cast_info,movie_companies,title",deepdb_relation,2.4,1270376.0,2458287.8342191544,2570651722191.305
+21,25,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,3073096.0,3084443.189317785,1
+21,25,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,1045157.0,833424.8888402707,833424.8888402707
+21,25,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,1045157.0,833424.8888402707,2537691633440.95
+21,25,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+21,25,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,1012770.0,972435.722165947,972435.722165947
+21,25,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1012770.0,972435.722165947,1
+22,26,root,Finalize Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,2.0
+22,26,root/0,Gather,"cast_info,movie_companies,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+22,26,root/0/0,Partial Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,690041.4135955332
+22,26,root/0/0/0,Hash Join,"cast_info,movie_companies,title",deepdb_relation,2.4,313901.0,690041.4135955332,681618463358.5859
+22,26,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,3073096.0,3084443.189317785,1
+22,26,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,258250.0,220985.9029724408,220985.9029724408
+22,26,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,258250.0,220985.9029724408,641371646283.3207
+22,26,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+22,26,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,250248.0,245771.6657971541,245771.6657971541
+22,26,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,250248.0,245771.6657971541,1
+23,27,root,Finalize Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,2.0
+23,27,root/0,Gather,"cast_info,movie_companies,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+23,27,root/0/0,Partial Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,4394988.378201749
+23,27,root/0/0/0,Hash Join,"cast_info,movie_companies,title",deepdb_relation,2.4,2154732.0,4394988.378201749,4385516507997.7886
+23,27,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,5211032.0,5257407.564499893,1
+23,27,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,1045429.0,834159.5081215579,834159.5081215579
+23,27,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,1045429.0,834159.5081215579,2538654575312.6855
+23,27,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+23,27,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,1013034.0,972804.7185649204,972804.7185649204
+23,27,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1013034.0,972804.7185649204,1
+24,28,root,Finalize Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,2.0
+24,28,root/0,Gather,"cast_info,movie_companies,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+24,28,root/0/0,Partial Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,1470356.4362317019
+24,28,root/0/0/0,Hash Join,"cast_info,movie_companies,title",deepdb_relation,2.4,838339.0,1470356.4362317019,1563520994286.4807
+24,28,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,5211032.0,5257407.564499893,1
+24,28,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,406744.0,297393.9104215538,297393.9104215538
+24,28,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,406744.0,297393.9104215538,942378721675.5237
+24,28,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+24,28,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,394140.0,361116.6623597113,361116.6623597113
+24,28,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,394140.0,361116.6623597113,1
+25,29,root,Finalize Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,2.0
+25,29,root/0,Gather,"cast_info,movie_companies,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+25,29,root/0/0,Partial Aggregate,"cast_info,movie_companies,title",pg_aggregate,1.0,1.0,1.0,23271683.857232526
+25,29,root/0/0/0,Hash Join,"cast_info,movie_companies,title",deepdb_relation,2.4,10779951.0,23271683.857232526,22878193015340.902
+25,29,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+25,29,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,1805987.0,1515012.6925744608,1515012.6925744608
+25,29,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,1805987.0,1515012.6925744608,4572123095571.988
+25,29,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+25,29,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,1750024.0,1752023.6760388121,1752023.6760388121
+25,29,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1750024.0,1752023.6760388121,1
+26,31,root,Aggregate,"movie_companies,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,40580.2299235817
+26,31,root/0,Hash Join,"movie_companies,movie_keyword,title",deepdb_relation,1.0,5479.0,40580.2299235817,13859260696.211855
+26,31,root/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,1331352.0,1334850.3705949078,1
+26,31,root/0/1,Hash,"movie_keyword,title",copy_hash_input,1.0,10405.0,10382.63239199997,10382.63239199997
+26,31,root/0/1/0,Gather,"movie_keyword,title",deepdb_relation,1.0,10405.0,10382.63239199997,4326.096829999988
+26,31,root/0/1/0/0,Nested Loop,"movie_keyword,title",deepdb_relation,2.4,4335.0,4326.096829999988,4326.096829999988
+26,31,root/0/1/0/0/0,Parallel Seq Scan,movie_keyword,deepdb_relation,2.4,4335.0,4326.096829999988,1
+26,31,root/0/1/0/0/1,Index Only Scan,title,pg_parameterized_index,1.0,1.0,1.0,1
+27,32,root,Finalize Aggregate,"movie_companies,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+27,32,root/0,Gather,"movie_companies,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+27,32,root/0/0,Partial Aggregate,"movie_companies,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,13077305.34246232
+27,32,root/0/0/0,Hash Join,"movie_companies,movie_keyword,title",deepdb_relation,2.4,1763928.0,13077305.34246232,4209345710813.043
+27,32,root/0/0/0/0,Parallel Seq Scan,movie_keyword,deepdb_relation,2.4,1884971.0,1885106.96781,1
+27,32,root/0/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,2365927.0,2232947.934887323,2232947.934887323
+27,32,root/0/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,2365927.0,2232947.934887323,6011658586879.806
+27,32,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+27,32,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,2292613.0,2303649.301716315,2303649.301716315
+27,32,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,2292613.0,2303649.301716315,1
+28,33,root,Aggregate,"movie_companies,movie_info,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,196113.35449444165
+28,33,root/0,Hash Join,"movie_companies,movie_info,movie_info_idx,title",deepdb_relation,1.0,13500.0,196113.35449444165,69092483079.81358
+28,33,root/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,1331352.0,1334850.3705949078,1
+28,33,root/0/1,Hash,"movie_info,movie_info_idx,title",copy_hash_input,1.0,25637.0,51760.47038816858,51760.47038816858
+28,33,root/0/1/0,Gather,"movie_info,movie_info_idx,title",deepdb_relation,1.0,25637.0,51760.47038816858,21566.86266173691
+28,33,root/0/1/0/0,Hash Join,"movie_info,movie_info_idx,title",deepdb_relation,2.4,10682.0,21566.86266173691,24154368829.706627
+28,33,root/0/1/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,647169.0,636132.1199965045,1
+28,33,root/0/1/0/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,41731.0,37970.67947117551,37970.67947117551
+28,33,root/0/1/0/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,41731.0,37970.67947117551,100893763514.46355
+28,33,root/0/1/0/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+28,33,root/0/1/0/0/1/0/1,Hash,title,copy_hash_input,1.0,231371.0,230067.07624539346,230067.07624539346
+28,33,root/0/1/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,231371.0,230067.07624539346,1
+29,35,root,Finalize Aggregate,"movie_companies,movie_info,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,2.0
+29,35,root/0,Gather,"movie_companies,movie_info,movie_info_idx,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+29,35,root/0/0,Partial Aggregate,"movie_companies,movie_info,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,346739.0499711803
+29,35,root/0/0/0,Hash Join,"movie_companies,movie_info,movie_info_idx,title",deepdb_relation,2.4,20819.0,346739.0499711803,124989020657.10025
+29,35,root/0/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,647169.0,636132.1199965045,1
+29,35,root/0/0/0/1,Hash,"movie_companies,movie_info_idx,title",copy_hash_input,1.0,81334.0,196482.80086499493,196482.80086499493
+29,35,root/0/0/0/1/0,Hash Join,"movie_companies,movie_info_idx,title",deepdb_relation,1.0,81334.0,196482.80086499493,193462500431.56607
+29,35,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,1331352.0,1334850.3705949078,1
+29,35,root/0/0/0/1/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,154455.0,144931.97491891537,144931.97491891537
+29,35,root/0/0/0/1/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,154455.0,144931.97491891537,381476731935.0582
+29,35,root/0/0/0/1/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+29,35,root/0/0/0/1/0/1/0/1,Hash,title,copy_hash_input,1.0,856354.0,869877.7140904755,869877.7140904755
+29,35,root/0/0/0/1/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,856354.0,869877.7140904755,1
+30,36,root,Finalize Aggregate,"movie_companies,movie_info,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,2.0
+30,36,root/0,Gather,"movie_companies,movie_info,movie_info_idx,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+30,36,root/0/0,Partial Aggregate,"movie_companies,movie_info,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,1597313.9506254727
+30,36,root/0/0/0,Hash Join,"movie_companies,movie_info,movie_info_idx,title",deepdb_relation,2.4,32271.0,1597313.9506254727,464872583994.83
+30,36,root/0/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,1290634.0,1258415.9760619325,1
+30,36,root/0/0/0/1,Hash,"movie_companies,movie_info_idx,title",copy_hash_input,1.0,63218.0,369410.904532216,369410.904532216
+30,36,root/0/0/0/1/0,Hash Join,"movie_companies,movie_info_idx,title",deepdb_relation,1.0,63218.0,369410.904532216,258609880812.8788
+30,36,root/0/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,1331352.0,1334850.3705949078,1
+30,36,root/0/0/0/1/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,120052.0,193736.9809453798,193736.9809453798
+30,36,root/0/0/0/1/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,120052.0,193736.9809453798,294605748192.2985
+30,36,root/0/0/0/1/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+30,36,root/0/0/0/1/0/1/0/1,Hash,title,copy_hash_input,1.0,665612.0,671786.6473676771,671786.6473676771
+30,36,root/0/0/0/1/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,665612.0,671786.6473676771,1
+31,37,root,Aggregate,"movie_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,803564.9705147895
+31,37,root/0,Hash Join,"movie_info,movie_info_idx,movie_keyword,title",deepdb_relation,1.0,17707.0,803564.9705147895,139146704341.1666
+31,37,root/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+31,37,root/0/1,Hash,"movie_info,movie_info_idx,title",copy_hash_input,1.0,9896.0,30755.704830289324,30755.704830289324
+31,37,root/0/1/0,Hash Join,"movie_info,movie_info_idx,title",deepdb_relation,1.0,9896.0,30755.704830289324,31394355120.217964
+31,37,root/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+31,37,root/0/1/0/1,Hash,"movie_info,title",copy_hash_input,1.0,54868.0,71588.24531392097,71588.24531392097
+31,37,root/0/1/0/1/0,Gather,"movie_info,title",deepdb_relation,1.0,54868.0,71588.24531392097,29828.43554746707
+31,37,root/0/1/0/1/0/0,Hash Join,"movie_info,title",deepdb_relation,2.4,22862.0,29828.43554746707,38871672428.98202
+31,37,root/0/1/0/1/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,557039.0,549225.4955883371,1
+31,37,root/0/1/0/1/0/0/1,Hash,title,copy_hash_input,1.0,103764.0,70775.43329874409,70775.43329874409
+31,37,root/0/1/0/1/0/0/1/0,Seq Scan,title,deepdb_relation,1.0,103764.0,70775.43329874409,1
+32,38,root,Aggregate,"movie_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,14946531.349377148
+32,38,root/0,Hash Join,"movie_info,movie_info_idx,movie_keyword,title",deepdb_relation,1.0,113589.0,14946531.349377148,1407895891755.5144
+32,38,root/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+32,38,root/0/1,Hash,"movie_info,movie_info_idx,title",copy_hash_input,1.0,63481.0,311188.3294946211,311188.3294946211
+32,38,root/0/1/0,Gather,"movie_info,movie_info_idx,title",deepdb_relation,1.0,63481.0,311188.3294946211,129661.80395609212
+32,38,root/0/1/0/0,Hash Join,"movie_info,movie_info_idx,title",deepdb_relation,2.4,26450.0,129661.80395609212,106405289373.51443
+32,38,root/0/1/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,557039.0,549225.4955883371,1
+32,38,root/0/1/0/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,120052.0,193736.9809453798,193736.9809453798
+32,38,root/0/1/0/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,120052.0,193736.9809453798,294605748192.2985
+32,38,root/0/1/0/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+32,38,root/0/1/0/0/1/0/1,Hash,title,copy_hash_input,1.0,665612.0,671786.6473676771,671786.6473676771
+32,38,root/0/1/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,665612.0,671786.6473676771,1
+33,39,root,Finalize Aggregate,"movie_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+33,39,root/0,Gather,"movie_info,movie_info_idx,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+33,39,root/0/0,Partial Aggregate,"movie_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,1965056.4199047051
+33,39,root/0/0/0,Hash Join,"movie_info,movie_info_idx,movie_keyword,title",deepdb_relation,2.4,72032.0,1965056.4199047051,448522647258.5192
+33,39,root/0/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,557039.0,549225.4955883371,1
+33,39,root/0/0/0/1,Hash,"movie_info_idx,movie_keyword,title",copy_hash_input,1.0,326938.0,816645.7144857346,816645.7144857346
+33,39,root/0/0/0/1/0,Hash Join,"movie_info_idx,movie_keyword,title",deepdb_relation,1.0,326938.0,816645.7144857346,727302144849.2772
+33,39,root/0/0/0/1/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+33,39,root/0/0/0/1/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,182715.0,160756.1616017586,160756.1616017586
+33,39,root/0/0/0/1/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,182715.0,160756.1616017586,426614406643.5432
+33,39,root/0/0/0/1/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+33,39,root/0/0/0/1/0/1/0/1,Hash,title,copy_hash_input,1.0,1013034.0,972804.7185649204,972804.7185649204
+33,39,root/0/0/0/1/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1013034.0,972804.7185649204,1
+34,43,root,Finalize Aggregate,"cast_info,movie_companies,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+34,43,root/0,Gather,"cast_info,movie_companies,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+34,43,root/0/0,Partial Aggregate,"cast_info,movie_companies,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,11706797.985658595
+34,43,root/0/0/0,Hash Join,"cast_info,movie_companies,movie_keyword,title",deepdb_relation,2.4,256374.0,11706797.985658595,4806509424759.757
+34,43,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+34,43,root/0/0/0/1,Hash,"movie_companies,movie_keyword,title",copy_hash_input,1.0,42951.0,318290.9935503617,318290.9935503617
+34,43,root/0/0/0/1/0,Hash Join,"movie_companies,movie_keyword,title",deepdb_relation,1.0,42951.0,318290.9935503617,108705097659.07704
+34,43,root/0/0/0/1/0/0,Nested Loop,"movie_keyword,title",deepdb_relation,1.0,41620.0,41655.463079999994,41655.463079999994
+34,43,root/0/0/0/1/0/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,41620.0,41655.463079999994,1
+34,43,root/0/0/0/1/0/0/1,Index Only Scan,title,pg_parameterized_index,1.0,1.0,1.0,1
+34,43,root/0/0/0/1/0/1,Hash,movie_companies,copy_hash_input,1.0,2609129.0,2609624.0353950006,2609624.0353950006
+34,43,root/0/0/0/1/0/1/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+35,44,root,Aggregate,"cast_info,movie_info,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,2706712.178618455
+35,44,root/0,Hash Join,"cast_info,movie_info,movie_info_idx,title",deepdb_relation,1.0,320206.0,2706712.178618455,1906476138950.4258
+35,44,root/0/0,Seq Scan,cast_info,deepdb_relation,1.0,36219168.0,36242378.36814,1
+35,44,root/0/1,Hash,"movie_info,movie_info_idx,title",copy_hash_input,1.0,22352.0,52603.50520004431,52603.50520004431
+35,44,root/0/1/0,Gather,"movie_info,movie_info_idx,title",deepdb_relation,1.0,22352.0,52603.50520004431,21918.12716668513
+35,44,root/0/1/0/0,Nested Loop,"movie_info,movie_info_idx,title",deepdb_relation,2.4,9313.0,21918.12716668513,51586.0
+35,44,root/0/1/0/0/0,Hash Join,"movie_info,movie_info_idx",pg_unmodeled_join_graph,2.4,51586.0,51586.0,22249867945.1132
+35,44,root/0/1/0/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,51033.0,50748.8609810801,1
+35,44,root/0/1/0/0/0/1,Hash,movie_info_idx,copy_hash_input,1.0,461392.0,438430.8832745679,438430.8832745679
+35,44,root/0/1/0/0/0/1/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,461392.0,438430.8832745679,1
+35,44,root/0/1/0/0/1,Index Only Scan,title,pg_parameterized_index,1.0,1.0,1.0,1
+36,45,root,Finalize Aggregate,"cast_info,movie_info,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,2.0
+36,45,root/0,Gather,"cast_info,movie_info,movie_info_idx,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+36,45,root/0/0,Partial Aggregate,"cast_info,movie_info,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,2514680.463333986
+36,45,root/0/0/0,Hash Join,"cast_info,movie_info,movie_info_idx,title",deepdb_relation,2.4,433637.0,2514680.463333986,2005624032491.471
+36,45,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+36,45,root/0/0/0/1,Hash,"movie_info,movie_info_idx,title",copy_hash_input,1.0,72648.0,132814.06725257818,132814.06725257818
+36,45,root/0/0/0/1/0,Hash Join,"movie_info,movie_info_idx,title",deepdb_relation,1.0,72648.0,132814.06725257818,147039784470.84894
+36,45,root/0/0/0/1/0/0,Hash Join,"movie_info,title",deepdb_relation,1.0,402787.0,335293.4029476608,945498550826.4043
+36,45,root/0/0/0/1/0/0/0,Seq Scan,movie_info,deepdb_relation,1.0,1553205.0,1526717.0879916109,1
+36,45,root/0/0/0/1/0/0/1,Hash,title,copy_hash_input,1.0,655649.0,619301.741143281,619301.741143281
+36,45,root/0/0/0/1/0/0/1/0,Seq Scan,title,deepdb_relation,1.0,655649.0,619301.741143281,1
+36,45,root/0/0/0/1/0/1,Hash,movie_info_idx,copy_hash_input,1.0,456010.0,438540.6428464738,438540.6428464738
+36,45,root/0/0/0/1/0/1/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+37,46,root,Finalize Aggregate,"cast_info,movie_info,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,2.0
+37,46,root/0,Gather,"cast_info,movie_info,movie_info_idx,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+37,46,root/0/0,Partial Aggregate,"cast_info,movie_info,movie_info_idx,title",pg_aggregate,1.0,1.0,1.0,14136824.314201823
+37,46,root/0/0/0,Hash Join,"cast_info,movie_info,movie_info_idx,title",deepdb_relation,2.4,1691904.0,14136824.314201823,9957290046744.623
+37,46,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+37,46,root/0/0/0/1,Hash,"movie_info,movie_info_idx,title",copy_hash_input,1.0,283448.0,659379.9079476235,659379.9079476235
+37,46,root/0/0/0/1/0,Hash Join,"movie_info,movie_info_idx,title",deepdb_relation,1.0,283448.0,659379.9079476235,669359921398.5382
+37,46,root/0/0/0/1/0/0,Seq Scan,movie_info,deepdb_relation,1.0,1553205.0,1526717.0879916109,1
+37,46,root/0/0/0/1/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,461392.0,438430.8832745679,438430.8832745679
+37,46,root/0/0/0/1/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,461392.0,438430.8832745679,1108860742858.2136
+37,46,root/0/0/0/1/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,461392.0,438430.8832745679,1
+37,46,root/0/0/0/1/0/1/0/1,Hash,title,copy_hash_input,1.0,2528279.0,2529157.4685075004,2529157.4685075004
+37,46,root/0/0/0/1/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,2528279.0,2529157.4685075004,1
+38,47,root,Aggregate,"cast_info,movie_companies,movie_info,title",pg_aggregate,1.0,1.0,1.0,26717063.7649637
+38,47,root/0,Hash Join,"cast_info,movie_companies,movie_info,title",deepdb_relation,1.0,1317157.0,26717063.7649637,6623056011914.237
+38,47,root/0/0,Seq Scan,movie_info,deepdb_relation,1.0,3097521.0,3020198.342548638,1
+38,47,root/0/1,Hash,"cast_info,movie_companies,title",copy_hash_input,1.0,1075098.0,2192920.8815886164,2192920.8815886164
+38,47,root/0/1/0,Gather,"cast_info,movie_companies,title",deepdb_relation,1.0,1075098.0,2192920.8815886164,913717.0339952569
+38,47,root/0/1/0/0,Hash Join,"cast_info,movie_companies,title",deepdb_relation,2.4,447958.0,913717.0339952569,939687946276.1865
+38,47,root/0/1/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,3073096.0,3084443.189317785,1
+38,47,root/0/1/0/0/1,Hash,"movie_companies,title",copy_hash_input,1.0,368541.0,304653.99704250216,304653.99704250216
+38,47,root/0/1/0/0/1/0,Hash Join,"movie_companies,title",deepdb_relation,1.0,368541.0,304653.99704250216,915375887624.1866
+38,47,root/0/1/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+38,47,root/0/1/0/0/1/0/1,Hash,title,copy_hash_input,1.0,357121.0,350769.2584099121,350769.2584099121
+38,47,root/0/1/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,357121.0,350769.2584099121,1
+39,51,root,Finalize Aggregate,"cast_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+39,51,root/0,Gather,"cast_info,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+39,51,root/0/0,Partial Aggregate,"cast_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,35399065.27915648
+39,51,root/0/0/0,Hash Join,"cast_info,movie_keyword,title",deepdb_relation,2.4,3902914.0,35399065.27915648,15272651590341.082
+39,51,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+39,51,root/0/0/0/1,Hash,"movie_keyword,title",copy_hash_input,1.0,653863.0,1011367.5058654752,1011367.5058654752
+39,51,root/0/0/0/1/0,Hash Join,"movie_keyword,title",deepdb_relation,1.0,653863.0,1011367.5058654752,1220041408238.4768
+39,51,root/0/0/0/1/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+39,51,root/0/0/0/1/0/1,Hash,title,copy_hash_input,1.0,365423.0,269666.70615864417,269666.70615864417
+39,51,root/0/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,365423.0,269666.70615864417,1
+40,54,root,Aggregate,"movie_companies,movie_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,4544915.584512693
+40,54,root/0,Hash Join,"movie_companies,movie_info,movie_keyword,title",deepdb_relation,1.0,22362.0,4544915.584512693,585784385770.3635
+40,54,root/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,1331352.0,1334850.3705949078,1
+40,54,root/0/1,Hash,"movie_info,movie_keyword,title",copy_hash_input,1.0,42468.0,438838.98800529586,438838.98800529586
+40,54,root/0/1/0,Gather,"movie_info,movie_keyword,title",deepdb_relation,1.0,42468.0,438838.98800529586,182849.57833553996
+40,54,root/0/1/0/0,Hash Join,"movie_info,movie_keyword,title",deepdb_relation,2.4,17695.0,182849.57833553996,49630556381.211555
+40,54,root/0/1/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,6173312.0,6181666.06340625,1
+40,54,root/0/1/0/0/1,Hash,"movie_keyword,title",copy_hash_input,1.0,7247.0,8028.669920397462,8028.669920397462
+40,54,root/0/1/0/0/1/0,Nested Loop,"movie_keyword,title",deepdb_relation,1.0,7247.0,8028.669920397462,10382.63239199997
+40,54,root/0/1/0/0/1/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,10405.0,10382.63239199997,1
+40,54,root/0/1/0/0/1/0/1,Index Scan,title,pg_parameterized_index,1.0,1.0,1.0,1
+41,55,root,Aggregate,"movie_companies,movie_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,39758421.32950304
+41,55,root/0,Hash Join,"movie_companies,movie_info,movie_info_idx,movie_keyword,title",deepdb_relation,1.0,115559.0,39758421.32950304,3050718944094.714
+41,55,root/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+41,55,root/0/1,Hash,"movie_companies,movie_info,movie_info_idx,title",copy_hash_input,1.0,64582.0,674302.7929335599,674302.7929335599
+41,55,root/0/1/0,Hash Join,"movie_companies,movie_info,movie_info_idx,title",deepdb_relation,1.0,64582.0,674302.7929335599,316859312527.0353
+41,55,root/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+41,55,root/0/1/0/1,Hash,"movie_info,movie_info_idx,title",copy_hash_input,1.0,62581.0,121419.52565940193,121419.52565940193
+41,55,root/0/1/0/1/0,Gather,"movie_info,movie_info_idx,title",deepdb_relation,1.0,62581.0,121419.52565940193,50591.469024750804
+41,55,root/0/1/0/1/0/0,Hash Join,"movie_info,movie_info_idx,title",deepdb_relation,2.4,26075.0,50591.469024750804,56299114847.57191
+41,55,root/0/1/0/1/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,557039.0,549225.4955883371,1
+41,55,root/0/1/0/1/0/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,118350.0,102506.37543194095,102506.37543194095
+41,55,root/0/1/0/1/0/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,118350.0,102506.37543194095,272787830569.67944
+41,55,root/0/1/0/1/0/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+41,55,root/0/1/0/1/0/0/1/0/1,Hash,title,copy_hash_input,1.0,656176.0,622035.4601550082,622035.4601550082
+41,55,root/0/1/0/1/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,656176.0,622035.4601550082,1
+42,56,root,Aggregate,"movie_companies,movie_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,27008052.271032095
+42,56,root/0,Hash Join,"movie_companies,movie_info,movie_info_idx,movie_keyword,title",deepdb_relation,1.0,93681.0,27008052.271032095,2234324945060.4873
+42,56,root/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+42,56,root/0/1,Hash,"movie_companies,movie_info,movie_info_idx,title",copy_hash_input,1.0,52355.0,493854.58915897907,493854.58915897907
+42,56,root/0/1/0,Hash Join,"movie_companies,movie_info,movie_info_idx,title",deepdb_relation,1.0,52355.0,493854.58915897907,246399936938.88245
+42,56,root/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+42,56,root/0/1/0/1,Hash,"movie_info,movie_info_idx,title",copy_hash_input,1.0,50733.0,94419.70705239408,94419.70705239408
+42,56,root/0/1/0/1/0,Gather,"movie_info,movie_info_idx,title",deepdb_relation,1.0,50733.0,94419.70705239408,39341.5446051642
+42,56,root/0/1/0/1/0/0,Hash Join,"movie_info,movie_info_idx,title",deepdb_relation,2.4,21139.0,39341.5446051642,44398175314.84818
+42,56,root/0/1/0/1/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,557039.0,549225.4955883371,1
+42,56,root/0/1/0/1/0/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,95943.0,80837.79007252443,80837.79007252443
+42,56,root/0/1/0/1/0/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,95943.0,80837.79007252443,217939778816.94693
+42,56,root/0/1/0/1/0/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+42,56,root/0/1/0/1/0/0/1/0/1,Hash,title,copy_hash_input,1.0,531943.0,496965.9765223727,496965.9765223727
+42,56,root/0/1/0/1/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,531943.0,496965.9765223727,1
+43,61,root,Aggregate,"cast_info,movie_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,111651371.09595738
+43,61,root/0,Hash Join,"cast_info,movie_info,movie_info_idx,movie_keyword,title",deepdb_relation,1.0,1132658.0,111651371.09595738,14171634808744.602
+43,61,root/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+43,61,root/0/1,Hash,"cast_info,movie_info,movie_info_idx,title",copy_hash_input,1.0,633006.0,3132367.51961975,3132367.51961975
+43,61,root/0/1/0,Hash Join,"cast_info,movie_info,movie_info_idx,title",deepdb_relation,1.0,633006.0,3132367.51961975,2574194127230.613
+43,61,root/0/1/0/0,Seq Scan,movie_info,deepdb_relation,1.0,1553205.0,1526717.0879916109,1
+43,61,root/0/1/0/1,Hash,"cast_info,movie_info_idx,title",copy_hash_input,1.0,1030413.0,1686097.6715842967,1686097.6715842967
+43,61,root/0/1/0/1/0,Gather,"cast_info,movie_info_idx,title",deepdb_relation,1.0,1030413.0,1686097.6715842967,702540.696493457
+43,61,root/0/1/0/1/0/0,Hash Join,"cast_info,movie_info_idx,title",deepdb_relation,2.4,429339.0,702540.696493457,882321205849.0222
+43,61,root/0/1/0/1/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+43,61,root/0/1/0/1/0/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,71928.0,58428.033406857496,58428.033406857496
+43,61,root/0/1/0/1/0/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,71928.0,58428.033406857496,158324697243.53214
+43,61,root/0/1/0/1/0/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,461392.0,438430.8832745679,1
+43,61,root/0/1/0/1/0/0/1/0/1,Hash,title,copy_hash_input,1.0,394140.0,361116.6623597113,361116.6623597113
+43,61,root/0/1/0/1/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,394140.0,361116.6623597113,1
+44,62,root,Finalize Aggregate,"cast_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,2.0
+44,62,root/0,Gather,"cast_info,movie_info_idx,movie_keyword,title",pg_gather_partial_aggregate,1.0,2.0,2.0,1.0
+44,62,root/0/0,Partial Aggregate,"cast_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,24022611.94066418
+44,62,root/0/0/0,Hash Join,"cast_info,movie_info_idx,movie_keyword,title",deepdb_relation,2.4,703945.0,24022611.94066418,12014543004754.123
+44,62,root/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+44,62,root/0/0/0/1,Hash,"movie_info_idx,movie_keyword,title",copy_hash_input,1.0,117933.0,795612.8849633699,795612.8849633699
+44,62,root/0/0/0/1/0,Hash Join,"movie_info_idx,movie_keyword,title",deepdb_relation,1.0,117933.0,795612.8849633699,443525756176.28033
+44,62,root/0/0/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+44,62,root/0/0/0/1/0/1,Hash,"movie_keyword,title",copy_hash_input,1.0,653863.0,1011367.5058654752,1011367.5058654752
+44,62,root/0/0/0/1/0/1/0,Hash Join,"movie_keyword,title",deepdb_relation,1.0,653863.0,1011367.5058654752,1220041408238.4768
+44,62,root/0/0/0/1/0/1/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+44,62,root/0/0/0/1/0/1/0/1,Hash,title,copy_hash_input,1.0,365423.0,269666.70615864417,269666.70615864417
+44,62,root/0/0/0/1/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,365423.0,269666.70615864417,1
+45,63,root,Aggregate,"cast_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,32712505.317392487
+45,63,root/0,Hash Join,"cast_info,movie_info_idx,movie_keyword,title",deepdb_relation,1.0,1233030.0,32712505.317392487,7796454739368.608
+45,63,root/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+45,63,root/0/1,Hash,"cast_info,movie_info_idx,title",copy_hash_input,1.0,689101.0,1723256.4854630956,1723256.4854630956
+45,63,root/0/1/0,Gather,"cast_info,movie_info_idx,title",deepdb_relation,1.0,689101.0,1723256.4854630956,718023.5356096232
+45,63,root/0/1/0/0,Hash Join,"cast_info,movie_info_idx,title",deepdb_relation,2.4,287125.0,718023.5356096232,935300087070.3461
+45,63,root/0/1/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,15091320.0,15100990.986724999,1
+45,63,root/0/1/0/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,48103.0,61936.33834312934,61936.33834312934
+45,63,root/0/1/0/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,48103.0,61936.33834312934,83925335259.74898
+45,63,root/0/1/0/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+45,63,root/0/1/0/0/1/0/1,Hash,title,copy_hash_input,1.0,266698.0,191374.13288539808,191374.13288539808
+45,63,root/0/1/0/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,266698.0,191374.13288539808,1
+46,64,root,Aggregate,"movie_companies,movie_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,131154.62174249004
+46,64,root/0,Hash Join,"movie_companies,movie_info,movie_keyword,title",deepdb_relation,1.0,574.0,131154.62174249004,16470741525.660639
+46,64,root/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,1331352.0,1334850.3705949078,1
+46,64,root/0/1,Hash,"movie_info,movie_keyword,title",copy_hash_input,1.0,1096.0,12339.0170827312,12339.0170827312
+46,64,root/0/1/0,Hash Join,"movie_info,movie_keyword,title",deepdb_relation,1.0,1096.0,12339.0170827312,2545196520.412511
+46,64,root/0/1/0/0,Gather,movie_keyword,deepdb_relation,1.0,10405.0,10382.63239199997,4326.096829999988
+46,64,root/0/1/0/0/0,Parallel Seq Scan,movie_keyword,deepdb_relation,2.4,4335.0,4326.096829999988,1
+46,64,root/0/1/0/1,Hash,"movie_info,title",copy_hash_input,1.0,266195.0,245139.80889602107,245139.80889602107
+46,64,root/0/1/0/1/0,Gather,"movie_info,title",deepdb_relation,1.0,266195.0,245139.80889602107,102141.58704000879
+46,64,root/0/1/0/1/0/0,Hash Join,"movie_info,title",deepdb_relation,2.4,110915.0,102141.58704000879,289766446507.80853
+46,64,root/0/1/0/1/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,6173312.0,6181666.06340625,1
+46,64,root/0/1/0/1/0/0/1,Hash,title,copy_hash_input,1.0,45425.0,46875.137468706955,46875.137468706955
+46,64,root/0/1/0/1/0/0/1/0,Seq Scan,title,deepdb_relation,1.0,45425.0,46875.137468706955,1
+47,65,root,Aggregate,"movie_companies,movie_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,146899353.969127
+47,65,root/0,Hash Join,"movie_companies,movie_info,movie_info_idx,movie_keyword,title",deepdb_relation,1.0,244445.0,146899353.969127,8820203489826.791
+47,65,root/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+47,65,root/0/1,Hash,"movie_companies,movie_info,movie_info_idx,title",copy_hash_input,1.0,136612.0,1949536.4720323083,1949536.4720323083
+47,65,root/0/1/0,Gather,"movie_companies,movie_info,movie_info_idx,title",deepdb_relation,1.0,136612.0,1949536.4720323083,812306.8633467952
+47,65,root/0/1/0/0,Hash Join,"movie_companies,movie_info,movie_info_idx,title",deepdb_relation,2.4,56922.0,812306.8633467952,309423375227.4436
+47,65,root/0/1/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,557039.0,549225.4955883371,1
+47,65,root/0/1/0/0/1,Hash,"movie_companies,movie_info_idx,title",copy_hash_input,1.0,258357.0,563381.3027852713,563381.3027852713
+47,65,root/0/1/0/0/1/0,Hash Join,"movie_companies,movie_info_idx,title",deepdb_relation,1.0,258357.0,563381.3027852713,589174205187.1421
+47,65,root/0/1/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+47,65,root/0/1/0/0/1/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,250351.0,225769.76499143982,225769.76499143982
+47,65,root/0/1/0/0/1/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,250351.0,225769.76499143982,599416510752.0051
+47,65,root/0/1/0/0/1/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+47,65,root/0/1/0/0/1/0/1/0/1,Hash,title,copy_hash_input,1.0,1388033.0,1366843.6906128481,1366843.6906128481
+47,65,root/0/1/0/0/1/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1388033.0,1366843.6906128481,1
+48,66,root,Aggregate,"movie_companies,movie_info,movie_info_idx,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,78494701.9047705
+48,66,root/0,Hash Join,"movie_companies,movie_info,movie_info_idx,movie_keyword,title",deepdb_relation,1.0,178404.0,78494701.9047705,5350527901562.396
+48,66,root/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,4523930.0,4524256.722744,1
+48,66,root/0/1,Hash,"movie_companies,movie_info,movie_info_idx,title",copy_hash_input,1.0,99705.0,1182631.364543181,1182631.364543181
+48,66,root/0/1/0,Gather,"movie_companies,movie_info,movie_info_idx,title",deepdb_relation,1.0,99705.0,1182631.364543181,492763.0685596587
+48,66,root/0/1/0/0,Hash Join,"movie_companies,movie_info,movie_info_idx,title",deepdb_relation,2.4,41544.0,492763.0685596587,213880315346.9987
+48,66,root/0/1/0/0/0,Parallel Seq Scan,movie_info,deepdb_relation,2.4,557039.0,549225.4955883371,1
+48,66,root/0/1/0/0/1,Hash,"movie_companies,movie_info_idx,title",copy_hash_input,1.0,188558.0,389421.68028432014,389421.68028432014
+48,66,root/0/1/0/0/1/0,Hash Join,"movie_companies,movie_info_idx,title",deepdb_relation,1.0,188558.0,389421.68028432014,419513143153.7921
+48,66,root/0/1/0/0/1/0/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+48,66,root/0/1/0/0/1/0/1,Hash,"movie_info_idx,title",copy_hash_input,1.0,182715.0,160756.1616017586,160756.1616017586
+48,66,root/0/1/0/0/1/0/1/0,Hash Join,"movie_info_idx,title",deepdb_relation,1.0,182715.0,160756.1616017586,426614406643.5432
+48,66,root/0/1/0/0/1/0/1/0/0,Seq Scan,movie_info_idx,deepdb_relation,1.0,456010.0,438540.6428464738,1
+48,66,root/0/1/0/0/1/0/1/0/1,Hash,title,copy_hash_input,1.0,1013034.0,972804.7185649204,972804.7185649204
+48,66,root/0/1/0/0/1/0/1/0/1/0,Seq Scan,title,deepdb_relation,1.0,1013034.0,972804.7185649204,1
+49,67,root,Aggregate,"cast_info,movie_companies,movie_info,movie_keyword,title",pg_aggregate,1.0,1.0,1.0,799265.2226150942
+49,67,root/0,Hash Join,"cast_info,movie_companies,movie_info,movie_keyword,title",deepdb_relation,1.0,309.0,799265.2226150942,55710083138.65207
+49,67,root/0/0,Seq Scan,movie_info,deepdb_relation,1.0,3097521.0,3020198.342548638,1
+49,67,root/0/1,Hash,"cast_info,movie_companies,movie_keyword,title",copy_hash_input,1.0,252.0,18445.83594190053,18445.83594190053
+49,67,root/0/1/0,Gather,"cast_info,movie_companies,movie_keyword,title",deepdb_relation,1.0,252.0,18445.83594190053,7685.764975791887
+49,67,root/0/1/0/0,Nested Loop,"cast_info,movie_companies,movie_keyword,title",deepdb_relation,2.4,105.0,7685.764975791887,4173.0
+49,67,root/0/1/0/0/0,Hash Join,"cast_info,movie_companies,movie_keyword",pg_unmodeled_join_graph,2.4,4173.0,4173.0,3938833952.7588115
+49,67,root/0/1/0/0/0/0,Parallel Seq Scan,cast_info,deepdb_relation,2.4,3073096.0,3084443.189317785,1
+49,67,root/0/1/0/0/0/1,Hash,"movie_companies,movie_keyword",copy_hash_input,1.0,1277.0,1277.0,1277.0
+49,67,root/0/1/0/0/0/1/0,Hash Join,"movie_companies,movie_keyword",pg_unmodeled_join_graph,1.0,1277.0,1277.0,1149682958.6673727
+49,67,root/0/1/0/0/0/1/0/0,Seq Scan,movie_keyword,deepdb_relation,1.0,247.0,440.5550159999784,1
+49,67,root/0/1/0/0/0/1/0/1,Hash,movie_companies,copy_hash_input,1.0,2609129.0,2609624.0353950006,2609624.0353950006
+49,67,root/0/1/0/0/0/1/0/1/0,Seq Scan,movie_companies,deepdb_relation,1.0,2609129.0,2609624.0353950006,1
+49,67,root/0/1/0/0/1,Index Scan,title,pg_parameterized_index,1.0,1.0,1.0,1

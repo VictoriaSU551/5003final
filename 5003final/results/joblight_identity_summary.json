@@ -1,0 +1,35 @@
+{
+  "raw_queries": 70,
+  "accepted_plans": 50,
+  "eligible_serial_joins": 21,
+  "excluded_by_parser": {
+    "analyze_plan.min_card() == 0 and (not include_zero_card)": 7,
+    "len(q.analyze_plans) == 0": 13
+  },
+  "raw_member_sha256": "ed2a51f1483c8bef5a2911d9c1b2069994e47ab734d3f9d7acdbb50a31d179d8",
+  "input_sha256": {
+    "output/results/job_light_1000000.csv": "7b91970cf152645c0ba0f555636d0594d8e271f084056fc8e058db0372090844",
+    "output/full/results/postgres_job_light.csv": "c65ae65c781936be7da0be91185299d36d763082b5b5de328bc25dedb2c4dc06",
+    "output/full/evaluation_v3/paper_proxy_joblight_rdc_n10000000_b0p5/job_light.csv": "0c95277499f3ebbe86bb920d6eb383191dcabff473ed832a88c856c3f59d392a",
+    "data/runs/parsed_plans/imdb/job-light_c8220.json": "72979e6a137ae749ef5d53ac9cf55082f15b178cebb104fc21286cfbb4bca645",
+    "data/runs/deepdb_augmented/imdb/job-light_c8220.json": "40811cbe07426276a9db07d3197f65183ad7e96b1e1aca29e06fdb6d11087d1c"
+  },
+  "operator_check": "Every eligible direct serial Hash Join executed once and its actual rows equal the independent count.",
+  "metrics": {
+    "local_deepdb_cardinality": {
+      "median": 1.49969942393055,
+      "p95": 6.901041544194373,
+      "maximum": 63.164468780270596
+    },
+    "local_pg_cardinality": {
+      "median": 8.010633360274523,
+      "p95": 840.8339464176363,
+      "maximum": 3618.6305084745763
+    },
+    "rdc10m_cardinality": {
+      "median": 1.3449602818139827,
+      "p95": 4.313754570456899,
+      "maximum": 256.65197077345044
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "eligible_plan_indices": [
+    0,
+    2,
+    11,
+    13,
+    14,
+    20,
+    26,
+    28,
+    31,
+    32,
+    35,
+    38,
+    40,
+    41,
+    42,
+    43,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "total_plans": 50,
+  "mean_seed_median_q": {
+    "official": 1.208149466520301,
+    "pg": 1.2160561284339348,
+    "official_local": 1.1822677601694238,
+    "pg_local": 1.2434742582187763,
+    "pg_log_midpoint": 1.1808644183629031
+  },
+  "max_baseline_replay_absolute_seconds_by_seed": {
+    "0": 1.71661376953125e-05,
+    "1": 1.9073486328125e-05,
+    "2": 1.52587890625e-05
+  },
+  "replay_rtol": 1e-05,
+  "replay_atol_seconds": 1e-06,
+  "input_sha256": {
+    "data/runs/deepdb_augmented/imdb/job-light_c8220.json": "40811cbe07426276a9db07d3197f65183ad7e96b1e1aca29e06fdb6d11087d1c",
+    "bridge_csv": "f40a10d1f1fabe4a6de5c279693071520f85fb222df715ca5eb49e943b2cb949",
+    "imdb_deepdb_s0/binding.json": "8b00a4242349912a00a904b5ec81868399ad6b932fbab6e5904bc1f3212001a3",
+    "imdb_deepdb_s0/model.pt": "0d076cbeb4813b708e5eebc2fb3793a5ce581a178113d61a64568a657d8fa131",
+    "imdb_deepdb_s0/model_label_norm.pkl": "c6dcdc0b36b78496b7aded719f41d7b5b80ca8614a82dcdb8c2e2e6e3ff8f46b",
+    "imdb_deepdb_s0/test_model_job-light_c8220.csv": "94e7e1387ca415eddd79d413770092d76ba6f8d247dca3aee96a920894ac06cb",
+    "statistics/imdb": "83101b693db7a39e000e1090c428ac81d317f45e28f66cfbc8187f6eb1841909",
+    "setup/tuned_hyperparameters/tune_deepdb_best_config.json": "4a1141a018194a7ed8f93af84edf146f9a8d3493576b78465fcee05794cb6cde",
+    "imdb_deepdb_s1/binding.json": "2d6ab953ab65136608eaf8fc282af97c268dda1a3f36fa81dc899b0d378649de",
+    "imdb_deepdb_s1/model.pt": "bb443278971e76117597bb02009361bbd948ef0b81bf32178d163c50d83f7481",
+    "imdb_deepdb_s1/model_label_norm.pkl": "c6dcdc0b36b78496b7aded719f41d7b5b80ca8614a82dcdb8c2e2e6e3ff8f46b",
+    "imdb_deepdb_s1/test_model_job-light_c8220.csv": "659dfc8ad9ceae8820765cfddea61109f0a00ce098b19615be08265d8da81c99",
+    "imdb_deepdb_s2/binding.json": "0cd2416a738925e76f63b616f4d4a57e6c8128dc4173c8bb27dbccd0e8d80aab",
+    "imdb_deepdb_s2/model.pt": "407bb6019c3bdbfb66c7c50bf5a01b999c357e4d27dd84b95bd399baa86ee6d8",
+    "imdb_deepdb_s2/model_label_norm.pkl": "c6dcdc0b36b78496b7aded719f41d7b5b80ca8614a82dcdb8c2e2e6e3ff8f46b",
+    "imdb_deepdb_s2/test_model_job-light_c8220.csv": "61870660c91dd600542dc95c8fff688df4cbf2114a31626d1f867dbbdf590cb0"
+  },
+  "runtime": {
+    "torch": "2.4.1+cu124",
+    "dgl": "1.1.2",
+    "numpy": "1.26.4",
+    "device": "cpu",
+    "torch_threads": 1
+  }
+}
